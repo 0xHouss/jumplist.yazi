@@ -51,17 +51,33 @@ ya pkg add 0xHouss/jumplist
     ...
     ```
 
-2. Configuration (Optional)
+2. Setup
+
+    Add this to your [`~/.config/yazi/init.lua`](https://yazi-rs.github.io/docs/configuration/overview#init.lua):
 
     ```lua
-    require("restore"):setup({})
+    require("jumplist"):setup()
+    ```
+
+    This is required — the plugin tracks directory changes from the `cd` event it
+    subscribes to here.
+
+    Options:
+
+    ```lua
+    require("jumplist"):setup({
+      -- Maximum entries kept per direction, per tab. Default: 100
+      limit = 100,
+    })
     ```
 
 3. Enjoy:
 
     When you navigate inside yazi, your jumplist will store the last visited paths, and then you can use your back and forward key bindings to navigate them.
 
+    Each tab keeps its own jumplist, and directories that no longer exist are
+    skipped over when jumping.
+
 ## Todo
 
-- Add setup opts
-- Add jumplist size limit
+- Record moves and renames, so jumps survive a directory being relocated
